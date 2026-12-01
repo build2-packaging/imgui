@@ -6,7 +6,7 @@ language: objective-c++=impl
 project: imgui
 topics: metal, rendering
 keywords: rendering graphics
-summary: Dear ImGui renderer backend for Metal 4, docking branch
+summary: Dear ImGui renderer backend for Metal 4
 license: MIT
 description-file: README.md
 package-description-file: PACKAGE-README.md
