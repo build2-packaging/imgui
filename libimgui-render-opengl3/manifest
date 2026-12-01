@@ -5,7 +5,7 @@ language: c++
 project: imgui
 topics: opengl, rendering
 keywords: rendering graphics
-summary: Dear ImGui renderer backend for OpenGL 3, docking branch
+summary: Dear ImGui renderer backend for OpenGL 3
 license: MIT
 description-file: README.md
 package-description-file: PACKAGE-README.md
