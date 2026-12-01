@@ -1,6 +1,8 @@
 $out_root/
 {
-  include src/
+  include libimgui-render-metal4/
 }
 
-export $out_root/src/$import.target
+# Export from the selected tree (see libimgui-render-metal4/buildfile).
+#
+export $out_root/libimgui-render-metal4/$($out_root/libimgui-render-metal4/ tree)/src/$import.target
