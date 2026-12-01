@@ -2,10 +2,10 @@
 
 This is a `build2` package for the
 [`Dear ImGui`](https://github.com/ocornut/imgui) GLFW platform (input/window)
-backend, built from its `docking` branch. It handles mouse, keyboard, gamepad,
-and window input for `libimgui` via [GLFW](https://www.glfw.org). A renderer
-backend (for example `libimgui-render-vulkan` or `libimgui-render-opengl3`) is
-also needed.
+backend, built from the same upstream branch as `libimgui` (see
+`config.libimgui.docking`). It handles mouse, keyboard, gamepad, and window
+input for `libimgui` via [GLFW](https://www.glfw.org). A renderer backend (for
+example `libimgui-render-vulkan` or `libimgui-render-opengl3`) is also needed.
 
 When targeting Emscripten, GLFW comes from the toolchain, not from the `glfw`
 package: this library uses Emscripten's `contrib.glfw3` port (GLFW 3.4 or
@@ -47,4 +47,14 @@ work.
 
 ## Configuration variables
 
-This package provides no configuration variables.
+This package provides the following configuration variables:
+
+```
+[bool] config.libimgui_platform_glfw.docking ?= false
+```
+
+`config.libimgui_platform_glfw.docking` selects the upstream branch
+(`docking` instead of `master`) if `libimgui` does not record it in its
+`build2` metadata, that is, if it was installed by another build system (for
+example, used as a system package). Otherwise it is ignored and the branch is
+always the same as `libimgui`'s.
