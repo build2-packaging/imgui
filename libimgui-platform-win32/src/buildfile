@@ -9,13 +9,23 @@ pub = [dir_path] ../include/
 
 include $pub
 
-pub_hdrs = $($pub/ pub_hdrs)
+# Build the branch selected in ../include/buildfile. Both are declared (so
+# both are distributed), only the selected one is built.
+#
+docking = $($pub/ docking)
+branch  = ($docking ? docking : master)
 
-lib{imgui-platform-win32}: $pub/{$pub_hdrs}
+master_hdrs  = $($pub/ master_hdrs)
+docking_hdrs = $($pub/ docking_hdrs)
+
+lib{imgui-platform-win32}: $pub/{$master_hdrs}:  include = (!$docking)
+lib{imgui-platform-win32}: $pub/{$docking_hdrs}: include = $docking
 
 # Private headers and sources as well as dependencies.
 #
-lib{imgui-platform-win32}: {hxx cxx}{**} $impl_libs $intf_libs
+lib{imgui-platform-win32}: master/{hxx cxx}{**}:  include = (!$docking)
+lib{imgui-platform-win32}: docking/{hxx cxx}{**}: include = $docking
+lib{imgui-platform-win32}: $impl_libs $intf_libs
 
 if ($cxx.target.class == 'windows')
 {
@@ -29,12 +39,12 @@ if ($cxx.target.class == 'windows')
 
 # Build options.
 #
-out_pfx_inc = [dir_path] $out_root/include/
-src_pfx_inc = [dir_path] $src_root/include/
-out_pfx_src = [dir_path] $out_root/src/
-src_pfx_src = [dir_path] $src_root/src/
-out_pfx_inc_unq = [dir_path] $out_root/include/imgui/
-src_pfx_inc_unq = [dir_path] $src_root/include/imgui/
+out_pfx_inc = [dir_path] $out_root/include/$branch/
+src_pfx_inc = [dir_path] $src_root/include/$branch/
+out_pfx_src = [dir_path] $out_root/src/$branch/
+src_pfx_src = [dir_path] $src_root/src/$branch/
+out_pfx_inc_unq = [dir_path] $out_root/include/$branch/imgui/
+src_pfx_inc_unq = [dir_path] $src_root/include/$branch/imgui/
 
 cxx.poptions =+ "-I$out_pfx_src" "-I$src_pfx_src" \
                 "-I$out_pfx_inc" "-I$src_pfx_inc" \
