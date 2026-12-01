@@ -1,6 +1,8 @@
 $out_root/
 {
-  include src/
+  include libimgui-platform-glfw/
 }
 
-export $out_root/src/$import.target
+# Export from the selected tree (see libimgui-platform-glfw/buildfile).
+#
+export $out_root/libimgui-platform-glfw/$($out_root/libimgui-platform-glfw/ tree)/src/$import.target

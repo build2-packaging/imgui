@@ -5,7 +5,7 @@ language: c++
 project: imgui
 topics: glfw
 keywords: input windowing
-summary: Dear ImGui platform backend for GLFW, docking branch
+summary: Dear ImGui platform backend for GLFW
 license: MIT
 description-file: README.md
 package-description-file: PACKAGE-README.md
