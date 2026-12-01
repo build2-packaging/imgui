@@ -2,9 +2,10 @@
 
 This is a `build2` package for the
 [`Dear ImGui`](https://github.com/ocornut/imgui) Direct3D 12 renderer backend,
-built from its `docking` branch. It renders `libimgui` draw data using Direct3D
-12, via the portable `libdirectx-headers` (and `libdirectx-guids`) headers
-rather than the Windows SDK's own copies. A platform backend (for example
+built from the same upstream branch as `libimgui` (see
+`config.libimgui.docking`). It renders `libimgui` draw data using Direct3D 12,
+via the portable `libdirectx-headers` (and `libdirectx-guids`) headers rather
+than the Windows SDK's own copies. A platform backend (for example
 `libimgui-platform-win32`) is also needed.
 
 This package is Windows-only.
@@ -41,4 +42,14 @@ work.
 
 ## Configuration variables
 
-This package provides no configuration variables.
+This package provides the following configuration variables:
+
+```
+[bool] config.libimgui_render_dx12.docking ?= false
+```
+
+`config.libimgui_render_dx12.docking` selects the upstream branch
+(`docking` instead of `master`) if `libimgui` does not record it in its
+`build2` metadata, that is, if it was installed by another build system (for
+example, used as a system package). Otherwise it is ignored and the branch is
+always the same as `libimgui`'s.
