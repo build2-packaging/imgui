@@ -1,6 +1,8 @@
 $out_root/
 {
-  include src/
+  include libimgui-backend-null/
 }
 
-export $out_root/src/$import.target
+# Export from the selected tree (see libimgui-backend-null/buildfile).
+#
+export $out_root/libimgui-backend-null/$($out_root/libimgui-backend-null/ tree)/src/$import.target

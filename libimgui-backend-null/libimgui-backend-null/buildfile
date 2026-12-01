@@ -1,0 +1,35 @@
+# Build from the same upstream branch as libimgui (see
+# config.libimgui.docking), which it records in its metadata, also when it
+# is installed (then in its pkg-config file).
+#
+import! [metadata, rule_hint=cxx.link] imgui = libimgui%lib{imgui}
+
+docking = [bool] $($imgui: libimgui.docking)
+tree = ($docking ? docking : master)
+
+# Upstream's master and docking branches, as two identically laid out trees
+# set up by the same buildfiles. Both are always declared (so both are
+# distributed), only the selected one is built, installed, and exported
+# (see build/export.build).
+#
+for t: master/ docking/
+{
+  $t
+  {
+    out_tree = [dir_path] $out_base
+    src_tree = [dir_path] $src_base
+
+    include/
+    {
+      source $src_root/libimgui-backend-null/include.buildfile
+    }
+
+    src/
+    {
+      source $src_root/libimgui-backend-null/src.buildfile
+    }
+  }
+}
+
+./: master/:  include = (!$docking)
+./: docking/: include = $docking

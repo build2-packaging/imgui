@@ -5,7 +5,7 @@ language: c++
 project: imgui
 topics: headless, testing
 keywords: headless testing null
-summary: Dear ImGui null platform and renderer backend, docking branch
+summary: Dear ImGui null platform and renderer backend
 license: MIT
 description-file: README.md
 package-description-file: PACKAGE-README.md
