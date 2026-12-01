@@ -6,7 +6,7 @@ language: objective-c++=impl
 project: imgui
 topics: macos
 keywords: cocoa windowing
-summary: Dear ImGui platform backend for native macOS, docking branch
+summary: Dear ImGui platform backend for native macOS
 license: MIT
 description-file: README.md
 package-description-file: PACKAGE-README.md
