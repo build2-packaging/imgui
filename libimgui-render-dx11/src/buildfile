@@ -9,13 +9,23 @@ pub = [dir_path] ../include/
 
 include $pub
 
-pub_hdrs = $($pub/ pub_hdrs)
+# Build the branch selected in ../include/buildfile. Both are declared (so
+# both are distributed), only the selected one is built.
+#
+docking = $($pub/ docking)
+branch  = ($docking ? docking : master)
 
-lib{imgui-render-dx11}: $pub/{$pub_hdrs}
+master_hdrs  = $($pub/ master_hdrs)
+docking_hdrs = $($pub/ docking_hdrs)
+
+lib{imgui-render-dx11}: $pub/{$master_hdrs}:  include = (!$docking)
+lib{imgui-render-dx11}: $pub/{$docking_hdrs}: include = $docking
 
 # Private headers and sources as well as dependencies.
 #
-lib{imgui-render-dx11}: {hxx cxx}{**} $impl_libs $intf_libs
+lib{imgui-render-dx11}: master/{hxx cxx}{**}:  include = (!$docking)
+lib{imgui-render-dx11}: docking/{hxx cxx}{**}: include = $docking
+lib{imgui-render-dx11}: $impl_libs $intf_libs
 
 # Direct3D 11, the D3D shader compiler, and DXGI come from the Windows SDK.
 # There is no versioned cppget header package for D3D11.
@@ -32,12 +42,12 @@ if ($cxx.target.class == 'windows')
 
 # Build options.
 #
-out_pfx_inc = [dir_path] $out_root/include/
-src_pfx_inc = [dir_path] $src_root/include/
-out_pfx_src = [dir_path] $out_root/src/
-src_pfx_src = [dir_path] $src_root/src/
-out_pfx_inc_unq = [dir_path] $out_root/include/imgui/
-src_pfx_inc_unq = [dir_path] $src_root/include/imgui/
+out_pfx_inc = [dir_path] $out_root/include/$branch/
+src_pfx_inc = [dir_path] $src_root/include/$branch/
+out_pfx_src = [dir_path] $out_root/src/$branch/
+src_pfx_src = [dir_path] $src_root/src/$branch/
+out_pfx_inc_unq = [dir_path] $out_root/include/$branch/imgui/
+src_pfx_inc_unq = [dir_path] $src_root/include/$branch/imgui/
 
 cxx.poptions =+ "-I$out_pfx_src" "-I$src_pfx_src" \
                 "-I$out_pfx_inc" "-I$src_pfx_inc" \
