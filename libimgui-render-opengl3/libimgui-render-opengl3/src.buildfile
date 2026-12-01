@@ -1,3 +1,7 @@
+# Sourced into each tree's src/ scope (see buildfile).
+#
+./: lib{imgui-render-opengl3}
+
 intf_libs = # Interface dependencies.
 impl_libs = # Implementation dependencies.
 
@@ -34,8 +38,6 @@ if! $empty($gl_sys_libs)
 #
 pub = [dir_path] ../include/
 
-include $pub
-
 pub_hdrs = $($pub/ pub_hdrs)
 
 lib{imgui-render-opengl3}: $pub/{$pub_hdrs}
@@ -46,12 +48,12 @@ lib{imgui-render-opengl3}: {hxx cxx}{**} $impl_libs $intf_libs
 
 # Build options.
 #
-out_pfx_inc = [dir_path] $out_root/include/
-src_pfx_inc = [dir_path] $src_root/include/
-out_pfx_src = [dir_path] $out_root/src/
-src_pfx_src = [dir_path] $src_root/src/
-out_pfx_inc_unq = [dir_path] $out_root/include/imgui/
-src_pfx_inc_unq = [dir_path] $src_root/include/imgui/
+out_pfx_inc = [dir_path] $out_tree/include/
+src_pfx_inc = [dir_path] $src_tree/include/
+out_pfx_src = [dir_path] $out_tree/src/
+src_pfx_src = [dir_path] $src_tree/src/
+out_pfx_inc_unq = [dir_path] $out_tree/include/imgui/
+src_pfx_inc_unq = [dir_path] $src_tree/include/imgui/
 
 cxx.poptions =+ "-I$out_pfx_src" "-I$src_pfx_src" \
                 "-I$out_pfx_inc" "-I$src_pfx_inc" \

@@ -2,7 +2,8 @@
 
 This is a `build2` package for the
 [`Dear ImGui`](https://github.com/ocornut/imgui) OpenGL 3(+) renderer backend,
-built from its `docking` branch. It renders `libimgui` draw data using OpenGL.
+built from the same upstream branch as `libimgui` (see
+`config.libimgui.docking`). It renders `libimgui` draw data using OpenGL.
 Upstream's loader (`imgui_impl_opengl3_loader.h`) loads the GL functions at
 runtime, and the package depends on `libopengl-meta` for the platform GL
 library (`libGL`, the OpenGL framework or `opengl32`), which it exports to

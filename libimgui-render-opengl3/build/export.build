@@ -1,6 +1,8 @@
 $out_root/
 {
-  include src/
+  include libimgui-render-opengl3/
 }
 
-export $out_root/src/$import.target
+# Export from the selected tree (see libimgui-render-opengl3/buildfile).
+#
+export $out_root/libimgui-render-opengl3/$($out_root/libimgui-render-opengl3/ tree)/src/$import.target
