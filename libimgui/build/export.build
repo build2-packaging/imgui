@@ -1,6 +1,8 @@
 $out_root/
 {
-  include src/
+  include libimgui/
 }
 
-export $out_root/src/$import.target
+# Export from the selected tree (see libimgui/buildfile).
+#
+export $out_root/libimgui/$($out_root/libimgui/ tree)/src/$import.target

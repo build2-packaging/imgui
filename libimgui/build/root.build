@@ -13,8 +13,13 @@ cxx{*}: extension = cpp
 #
 test.target = $cxx.target
 
-# Upstream leaves these commented out in imconfig.h (see src/buildfile for
-# the macro each one defines).
+# Build upstream's docking branch (docking and multi-viewports) instead of
+# its master branch.
+#
+config [bool] config.libimgui.docking ?= true
+
+# Upstream leaves these commented out in imconfig.h (see
+# libimgui/src.buildfile for the macro each one defines).
 #
 config [bool] config.libimgui.disable                          ?= false
 config [bool] config.libimgui.disable_demo_windows             ?= false

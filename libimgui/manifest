@@ -5,7 +5,7 @@ language: c++
 project: imgui
 topics: immediate mode, gui
 keywords: gui ui widgets docking
-summary: Immediate mode graphical user interface for C++ (docking branch)
+summary: Immediate mode graphical user interface for C++
 license: MIT
 description-file: README.md
 package-description-file: PACKAGE-README.md
@@ -22,6 +22,7 @@ depends: libfreetype ^2.11.1 ? ($config.libimgui.freetype)
 
 requires: c++11
 
+master-build-config: config.libimgui.docking=false
 freetype-build-config: config.libimgui.freetype=true
 wchar32-build-config: config.libimgui.use_wchar32=true
 imconfig-build-config:
