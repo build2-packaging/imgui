@@ -1,16 +1,40 @@
-pub_hdrs = hxx{**}
+docking = $config.libimgui.docking
 
-./: $pub_hdrs
-
-# Install recreating subdirectories.
+# Upstream's master and docking branches, side by side. Both are declared (so
+# both are distributed), only the one selected by config.libimgui.docking is
+# installed (and built, see ../src/buildfile).
 #
-hxx{*}:
+master_hdrs  = master/hxx{**}
+docking_hdrs = docking/hxx{**}
+
+./: $master_hdrs:  include = (!$docking)
+./: $docking_hdrs: include = $docking
+
+# Install recreating subdirectories (below the branch directory, so both
+# install the same way). Only the enabled FreeType build installs its header.
+#
+master/
 {
-  install         = include/
-  install.subdirs = true
+  hxx{*}:
+  {
+    install         = include/
+    install.subdirs = true
+  }
+
+  if! $config.libimgui.freetype
+    imgui/misc/freetype/hxx{imgui_freetype}@imgui/misc/freetype/: \
+      install = false
 }
 
-# Only the enabled FreeType build installs this header.
-#
-if! $config.libimgui.freetype
-  imgui/misc/freetype/hxx{imgui_freetype}@imgui/misc/freetype/: install = false
+docking/
+{
+  hxx{*}:
+  {
+    install         = include/
+    install.subdirs = true
+  }
+
+  if! $config.libimgui.freetype
+    imgui/misc/freetype/hxx{imgui_freetype}@imgui/misc/freetype/: \
+      install = false
+}

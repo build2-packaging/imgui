@@ -1,13 +1,14 @@
 # libimgui - Immediate mode graphical user interface for C++
 
 This is a `build2` package for the
-[`Dear ImGui`](https://github.com/ocornut/imgui) C++ library, built from its
-`docking` branch. Dear ImGui is a graphical user interface library for C++. It
-outputs optimized vertex buffers that you can render anytime in your
-3D-pipeline-enabled application. It is fast, portable, renderer agnostic, and
-self-contained (no external dependencies). It is particularly suited to game
-engine tooling, real-time 3D applications, and debug/content-creation tools
-rather than end-user application UI.
+[`Dear ImGui`](https://github.com/ocornut/imgui) C++ library, built from either
+its `master` or its `docking` branch (see `config.libimgui.docking` below).
+Dear ImGui is a graphical user interface library for C++. It outputs optimized
+vertex buffers that you can render anytime in your 3D-pipeline-enabled
+application. It is fast, portable, renderer agnostic, and self-contained (no
+external dependencies). It is particularly suited to game engine tooling,
+real-time 3D applications, and debug/content-creation tools rather than
+end-user application UI.
 
 This package provides only the core library. A platform (input/window) backend
 and a renderer backend are needed to actually display anything. See the
@@ -44,12 +45,17 @@ The public headers are under `<imgui/...>`, for example `<imgui/imgui.h>`.
 `<imgui/misc/cpp/imgui_stdlib.h>` is installed and its implementation is built
 into `lib{imgui}`, so `ImGui::InputText()` and friends accept a `std::string*`.
 
+`lib{imgui}` provides `build2` metadata. Its `libimgui.docking` variable holds
+the configured `config.libimgui.docking` value, also for an installed
+`libimgui`.
+
 
 ## Configuration variables
 
 This package provides the following configuration variables:
 
 ```
+[bool] config.libimgui.docking                          ?= true
 [bool] config.libimgui.freetype                         ?= false
 [bool] config.libimgui.disable                          ?= false
 [bool] config.libimgui.disable_demo_windows             ?= false
@@ -59,6 +65,23 @@ This package provides the following configuration variables:
 [bool] config.libimgui.use_wchar32                      ?= false
 [bool] config.libimgui.use_32bit_indices                ?= false
 [bool] config.libimgui.debug_highlight_all_id_conflicts ?= false
+```
+
+`config.libimgui.docking` builds upstream's `docking` branch (docking and
+multi-viewports) instead of its `master` branch. Both branches are part of this
+package. A dependent that uses the docking API should require it:
+
+```
+depends:
+\
+libimgui ^1.93.0
+{
+  require
+  {
+    config.libimgui.docking = true
+  }
+}
+\
 ```
 
 `config.libimgui.freetype` compiles the FreeType font loader

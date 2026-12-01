@@ -1,3 +1,11 @@
 import libs = libimgui%lib{imgui}
 
 exe{driver}: {hxx cxx}{**} $libs testscript{**}
+
+# Tell the driver which branch libimgui is built from (from its metadata, so
+# this also works against an installed libimgui).
+#
+import! [metadata, rule_hint=cxx.link] imgui = libimgui%lib{imgui}
+
+if $($imgui: libimgui.docking)
+  cxx.poptions += -DLIBIMGUI_TEST_DOCKING

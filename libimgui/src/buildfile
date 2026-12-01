@@ -11,24 +11,36 @@ pub = [dir_path] ../include/
 
 include $pub
 
-pub_hdrs = $($pub/ pub_hdrs)
+# Build the branch selected by config.libimgui.docking. Both are declared (so
+# both are distributed), only the selected one is built.
+#
+docking = $config.libimgui.docking
+branch  = ($docking ? docking : master)
 
-lib{imgui}: $pub/{$pub_hdrs}
+master_hdrs  = $($pub/ master_hdrs)
+docking_hdrs = $($pub/ docking_hdrs)
+
+lib{imgui}: $pub/{$master_hdrs}:  include = (!$docking)
+lib{imgui}: $pub/{$docking_hdrs}: include = $docking
 
 # Private headers and sources as well as dependencies.
 #
-lib{imgui}: {hxx cxx}{** -imgui_freetype}
-lib{imgui}: cxx{imgui_freetype}: include = $config.libimgui.freetype
+freetype = $config.libimgui.freetype
+
+lib{imgui}: master/{hxx cxx}{** -imgui_freetype}:  include = (!$docking)
+lib{imgui}: docking/{hxx cxx}{** -imgui_freetype}: include = $docking
+lib{imgui}: master/cxx{imgui_freetype}:  include = (!$docking && $freetype)
+lib{imgui}: docking/cxx{imgui_freetype}: include = ($docking && $freetype)
 lib{imgui}: $impl_libs $intf_libs
 
 # Build options.
 #
-out_pfx_inc = [dir_path] $out_root/include/
-src_pfx_inc = [dir_path] $src_root/include/
-out_pfx_src = [dir_path] $out_root/src/
-src_pfx_src = [dir_path] $src_root/src/
-out_pfx_inc_unq = [dir_path] $out_root/include/imgui/
-src_pfx_inc_unq = [dir_path] $src_root/include/imgui/
+out_pfx_inc = [dir_path] $out_root/include/$branch/
+src_pfx_inc = [dir_path] $src_root/include/$branch/
+out_pfx_src = [dir_path] $out_root/src/$branch/
+src_pfx_src = [dir_path] $src_root/src/$branch/
+out_pfx_inc_unq = [dir_path] $out_root/include/$branch/imgui/
+src_pfx_inc_unq = [dir_path] $src_root/include/$branch/imgui/
 
 cxx.poptions =+ "-I$out_pfx_src" "-I$src_pfx_src" \
                 "-I$out_pfx_inc" "-I$src_pfx_inc" \
@@ -88,6 +100,15 @@ lib{imgui}:
                         "-I$out_pfx_inc_unq" "-I$src_pfx_inc_unq"
   cxx.export.libs = $intf_libs
   cxx.pkgconfig.include = include/ include/imgui/
+}
+
+# The backends follow the branch libimgui is built from, also when it is
+# installed (the metadata then comes from its pkg-config file).
+#
+lib{imgui}:
+{
+  export.metadata = 1 libimgui
+  libimgui.docking = [bool] $docking
 }
 
 # imgui_internal.h defines IMGUI_ENABLE_STB_TRUETYPE unless this macro is

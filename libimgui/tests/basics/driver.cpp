@@ -16,6 +16,13 @@ static_assert (sizeof (ImWchar) == sizeof (ImWchar32), "ImWchar is 32-bit");
 static_assert (sizeof (ImWchar) == sizeof (ImWchar16), "ImWchar is 16-bit");
 #endif
 
+// The headers must come from the branch libimgui is configured with (see
+// the buildfile).
+//
+#if defined(IMGUI_HAS_DOCK) != defined(LIBIMGUI_TEST_DOCKING)
+#  error IMGUI_HAS_DOCK does not match config.libimgui.docking
+#endif
+
 // Smoke test for the core library. Does not require any platform or
 // renderer backend: exercises context creation, a frame, and a widget
 // call, then checks that draw data was produced.
