@@ -2,10 +2,10 @@
 
 This is a `build2` package for the
 [`Dear ImGui`](https://github.com/ocornut/imgui) native Win32 platform
-(input/window) backend, built from its `docking` branch. It handles mouse,
-keyboard, and window input for `libimgui` using the Windows API directly, with
-no extra dependency. A renderer backend (for example `libimgui-render-dx12`) is
-also needed.
+(input/window) backend, built from the same upstream branch as `libimgui` (see
+`config.libimgui.docking`). It handles mouse, keyboard, and window input for
+`libimgui` using the Windows API directly, with no extra dependency. A renderer
+backend (for example `libimgui-render-dx12`) is also needed.
 
 This package is Windows-only.
 

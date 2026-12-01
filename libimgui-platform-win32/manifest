@@ -5,7 +5,7 @@ language: c++
 project: imgui
 topics: win32
 keywords: windowing
-summary: Dear ImGui platform backend for native Win32, docking branch
+summary: Dear ImGui platform backend for native Win32
 license: MIT
 description-file: README.md
 package-description-file: PACKAGE-README.md
