@@ -2,9 +2,10 @@
 
 This is a `build2` package for the
 [`Dear ImGui`](https://github.com/ocornut/imgui) Vulkan renderer backend, built
-from its `docking` branch. It renders `libimgui` draw data using
-[Vulkan](https://www.vulkan.org), via `libvulkan-loader`. A platform backend
-(for example `libimgui-platform-glfw`) is also needed.
+from the same upstream branch as `libimgui` (see `config.libimgui.docking`). It
+renders `libimgui` draw data using [Vulkan](https://www.vulkan.org), via
+`libvulkan-loader`. A platform backend (for example `libimgui-platform-glfw`)
+is also needed.
 
 
 ## Usage

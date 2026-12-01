@@ -1,6 +1,8 @@
 $out_root/
 {
-  include src/
+  include libimgui-render-vulkan/
 }
 
-export $out_root/src/$import.target
+# Export from the selected tree (see libimgui-render-vulkan/buildfile).
+#
+export $out_root/libimgui-render-vulkan/$($out_root/libimgui-render-vulkan/ tree)/src/$import.target
