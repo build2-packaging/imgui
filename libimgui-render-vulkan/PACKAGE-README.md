@@ -1,12 +1,10 @@
 # libimgui-render-vulkan - Dear ImGui renderer backend for Vulkan
 
-This is a `build2` package for the [Dear ImGui](https://github.com/ocornut/imgui)
-Vulkan renderer backend, built from its `docking` branch. It renders
-`libimgui` draw data using [Vulkan](https://www.vulkan.org), via
-`libvulkan-loader`. A platform backend (for example
-`libimgui-platform-glfw`) is also needed.
-The public header is `<imgui/backends/imgui_impl_vulkan.h>`.
-`#include <backends/imgui_impl_vulkan.h>` and `#include "imgui_impl_vulkan.h"` also work.
+This is a `build2` package for the
+[`Dear ImGui`](https://github.com/ocornut/imgui) Vulkan renderer backend, built
+from its `docking` branch. It renders `libimgui` draw data using
+[Vulkan](https://www.vulkan.org), via `libvulkan-loader`. A platform backend
+(for example `libimgui-platform-glfw`) is also needed.
 
 
 ## Usage
@@ -32,6 +30,10 @@ This package provides the following importable targets:
 ```
 lib{imgui-render-vulkan}
 ```
+
+The public header is `<imgui/backends/imgui_impl_vulkan.h>`.
+`#include <backends/imgui_impl_vulkan.h>` and `#include "imgui_impl_vulkan.h"`
+also work.
 
 
 ## Configuration variables
