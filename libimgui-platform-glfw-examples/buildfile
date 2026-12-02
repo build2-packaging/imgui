@@ -1,4 +1,4 @@
-./: {*/ -build/ -metal3/ -vulkan/ -libs/} doc{README.md PACKAGE-README.md CHANGELOG.txt} legal{LICENSE.txt} manifest
+./: {*/ -build/ -metal3/ -vulkan/} doc{README.md PACKAGE-README.md CHANGELOG.txt} legal{LICENSE.txt} manifest
 
 # The Metal 3 example needs a real GLFW-created Cocoa window bridged to a
 # CAMetalLayer, so it only makes sense on macOS.
