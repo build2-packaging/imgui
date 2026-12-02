@@ -2,6 +2,17 @@ libs =
 import libs += libimgui-platform-win32%lib{imgui-platform-win32} \
                libimgui-render-opengl3%lib{imgui-render-opengl3}
 
-exe{example-opengl3}: {hxx cxx}{**} $libs
+# Upstream's master and docking branches each have their own version of the
+# example. Both are declared (so both are distributed), only the one from the
+# same branch as libimgui (see config.libimgui.docking) is built. libimgui
+# records its branch in its metadata, also when it is installed.
+#
+import! [metadata, rule_hint=cxx.link] imgui = libimgui%lib{imgui}
+
+docking = [bool] $($imgui: libimgui.docking)
+
+exe{example-opengl3}: master/cxx{main}:  include = (!$docking)
+exe{example-opengl3}: docking/cxx{main}: include = $docking
+exe{example-opengl3}: $libs
 
 cxx.poptions =+ "-I$out_root" "-I$src_root"

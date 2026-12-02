@@ -2,7 +2,8 @@
 
 This is a `build2` package containing the examples for the
 [`Dear ImGui`](https://github.com/ocornut/imgui) native Win32 platform backend,
-built from its `docking` branch: `example_win32_directx11`,
+built from the same upstream branch as `libimgui` (see
+`config.libimgui.docking`): `example_win32_directx11`,
 `example_win32_directx12`, `example_win32_opengl3`, and `example_win32_vulkan`,
 all unmodified from upstream.
 
