@@ -2,7 +2,18 @@ libs =
 import libs += libimgui-platform-glfw%lib{imgui-platform-glfw} \
                libimgui-render-metal3%lib{imgui-render-metal3}
 
-exe{example-metal3}: {hxx mm}{**} $libs
+# Upstream's master and docking branches each have their own version of the
+# example. Both are declared (so both are distributed), only the one from the
+# same branch as libimgui (see config.libimgui.docking) is built. libimgui
+# records its branch in its metadata, also when it is installed.
+#
+import! [metadata, rule_hint=cxx.link] imgui = libimgui%lib{imgui}
+
+docking = [bool] $($imgui: libimgui.docking)
+
+exe{example-metal3}: master/mm{main}:  include = (!$docking)
+exe{example-metal3}: docking/mm{main}: include = $docking
+exe{example-metal3}: $libs
 
 cxx.poptions =+ "-I$out_root" "-I$src_root"
 

@@ -7,7 +7,7 @@ language: objective-c++=impl
 project: imgui
 topics: glfw
 keywords: input windowing
-summary: Dear ImGui platform backend for GLFW, docking branch (examples)
+summary: Dear ImGui platform backend for GLFW (examples)
 license: MIT
 description-file: README.md
 package-description-file: PACKAGE-README.md
@@ -20,6 +20,7 @@ package-url: https://github.com/build2-packaging/imgui
 package-email: packaging@build2.org ; Mailing list.
 depends: * build2 >= 0.18.0
 depends: * bpkg >= 0.18.0
+depends: libimgui == $
 depends: libimgui-platform-glfw == $
 depends: libimgui-render-opengl3 == $
 depends: libopengl-registry ~2026.8.3 ? ($cxx.target.system == 'emscripten') ; GLES headers.

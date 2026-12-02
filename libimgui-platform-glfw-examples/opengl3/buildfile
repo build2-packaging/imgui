@@ -10,18 +10,31 @@ import libs += libimgui-platform-glfw%lib{imgui-platform-glfw} \
 if $emscripten
   import libs += libopengl-registry%lib{opengl-registry}
 
-# On Emscripten main.cpp also includes upstream's main loop stub.
+# Upstream's master and docking branches each have their own version of the
+# example. Both are declared (so both are distributed), only the one from the
+# same branch as libimgui (see config.libimgui.docking) is built. libimgui
+# records its branch in its metadata, also when it is installed.
 #
-./: exe{example-opengl3}: {hxx cxx}{**} \
-                          ../libs/emscripten/hxx{emscripten_mainloop_stub} \
-                          $libs
+import! [metadata, rule_hint=cxx.link] imgui = libimgui%lib{imgui}
+
+docking = [bool] $($imgui: libimgui.docking)
+
+./: exe{example-opengl3}
+
+exe{example-opengl3}: master/cxx{main}:  include = (!$docking)
+exe{example-opengl3}: docking/cxx{main}: include = $docking
+
+# On Emscripten main.cpp also includes upstream's main loop stub, as
+# ../libs/emscripten/emscripten_mainloop_stub.h relative to itself.
+#
+exe{example-opengl3}: libs/emscripten/hxx{emscripten_mainloop_stub} $libs
 
 # On Emscripten the example links into a .js plus .wasm pair, so also build
 # the page that loads it, from the shell upstream's Makefile.emscripten
 # passes as --shell-file. main.cpp renders into the page's #canvas.
 #
 ./: file{example-opengl3.html}: include = $emscripten
-file{example-opengl3.html}: ../libs/emscripten/file{shell_minimal.html}
+file{example-opengl3.html}: libs/emscripten/file{shell_minimal.html}
 {{
   sed -e 's|\{\{\{ SCRIPT \}\}\}|<script async src="example-opengl3.js"></script>|' \
     $path($<[0]) >$path($>)

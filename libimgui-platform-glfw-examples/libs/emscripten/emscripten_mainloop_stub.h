@@ -1,1 +1,0 @@
-../../../upstream/examples/libs/emscripten/emscripten_mainloop_stub.h
