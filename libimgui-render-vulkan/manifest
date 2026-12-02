@@ -25,3 +25,5 @@ requires: c++11
 
 build-exclude: windows**-static** ; Requires shared (libvulkan-loader).
 build-exclude: **emscripten** ; No Vulkan on Emscripten.
+
+docking-build-config: { config.libimgui.docking=true }+ ?libimgui

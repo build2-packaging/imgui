@@ -55,7 +55,7 @@ the configured `config.libimgui.docking` value, also for an installed
 This package provides the following configuration variables:
 
 ```
-[bool] config.libimgui.docking                          ?= true
+[bool] config.libimgui.docking                          ?= false
 [bool] config.libimgui.freetype                         ?= false
 [bool] config.libimgui.disable                          ?= false
 [bool] config.libimgui.disable_demo_windows             ?= false

@@ -30,3 +30,5 @@ requires: clang ? ($cxx.target.class == 'macos')
 build-exclude: macos*-gcc** ; Requires Clang (Objective-C++ ARC, libmetal-cpp).
 build-include: macos**
 build-exclude: ** ; Only supported on macOS.
+
+docking-build-config: { config.libimgui.docking=true }+ ?libimgui
