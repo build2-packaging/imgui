@@ -1,7 +1,6 @@
 : 1
 name: libimgui-render-dx12
 version: 1.93.0-a.0.z
-upstream-version: 1.93.0-docking
 language: c++
 project: imgui
 topics: direct3d 12, rendering

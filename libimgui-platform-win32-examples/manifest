@@ -1,7 +1,6 @@
 : 1
 name: libimgui-platform-win32-examples
 version: 1.93.0-a.0.z
-upstream-version: 1.93.0-docking
 type: exe
 language: c++
 project: imgui
