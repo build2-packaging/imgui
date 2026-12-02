@@ -2,7 +2,8 @@
 
 This is a `build2` package containing the examples for the
 [`Dear ImGui`](https://github.com/ocornut/imgui) native macOS platform backend,
-built from its `docking` branch: `example_apple_metal`, and optionally
+built from the same upstream branch as `libimgui` (see
+`config.libimgui.docking`): `example_apple_metal`, and optionally
 `example_apple_metal4`. Their executables are named `example-osx-metal3` and
 `example-osx-metal4` to tell them apart from
 `libimgui-platform-glfw-examples`'s own `example-metal3`.
