@@ -1,17 +1,17 @@
 # libimgui - Immediate mode graphical user interface for C++
 
-This is a `build2` package for the [Dear ImGui](https://github.com/ocornut/imgui)
-C++ library, built from its `docking` branch. Dear ImGui is a graphical user
-interface library for C++. It outputs optimized vertex buffers that you can
-render anytime in your 3D-pipeline-enabled application. It is fast, portable,
-renderer agnostic, and self-contained (no external dependencies). It is
-particularly suited to game engine tooling, real-time 3D applications, and
-debug/content-creation tools rather than end-user application UI.
+This is a `build2` package for the
+[`Dear ImGui`](https://github.com/ocornut/imgui) C++ library, built from its
+`docking` branch. Dear ImGui is a graphical user interface library for C++. It
+outputs optimized vertex buffers that you can render anytime in your
+3D-pipeline-enabled application. It is fast, portable, renderer agnostic, and
+self-contained (no external dependencies). It is particularly suited to game
+engine tooling, real-time 3D applications, and debug/content-creation tools
+rather than end-user application UI.
 
-This package provides only the core library. A platform (input/window)
-backend and a renderer backend are needed to actually display anything.
-See the accompanying `libimgui-platform-*` and `libimgui-render-*`
-packages.
+This package provides only the core library. A platform (input/window) backend
+and a renderer backend are needed to actually display anything. See the
+`libimgui-platform-*` and `libimgui-render-*` packages.
 
 
 ## Usage
@@ -38,25 +38,37 @@ This package provides the following importable targets:
 lib{imgui}
 ```
 
+The public headers are under `<imgui/...>`, for example `<imgui/imgui.h>`.
+`#include <imgui.h>` and `#include "imgui.h"` also work.
 
-## Extras
-
-`<imgui/misc/cpp/imgui_stdlib.h>` is installed and its implementation is
-built into `lib{imgui}`, so `ImGui::InputText()` and friends accept a
-`std::string*`.
+`<imgui/misc/cpp/imgui_stdlib.h>` is installed and its implementation is built
+into `lib{imgui}`, so `ImGui::InputText()` and friends accept a `std::string*`.
 
 
 ## Configuration variables
 
-`config.libimgui.freetype`, `bool`, default `false`. Compile the FreeType
-font loader (`misc/freetype/imgui_freetype.cpp`), define
-`IMGUI_ENABLE_FREETYPE` for this library and its consumers, and install
-`<imgui/misc/freetype/imgui_freetype.h>`. Depends on `libfreetype ^2.11.1` when
-enabled.
+This package provides the following configuration variables:
 
-The following `bool` variables, all default `false`, enable the
-corresponding `imconfig.h` option by defining its macro for this library
-and its consumers:
+```
+[bool] config.libimgui.freetype                         ?= false
+[bool] config.libimgui.disable                          ?= false
+[bool] config.libimgui.disable_demo_windows             ?= false
+[bool] config.libimgui.disable_metrics_window           ?= false
+[bool] config.libimgui.disable_obsolete_functions       ?= false
+[bool] config.libimgui.use_bgra_packed_color            ?= false
+[bool] config.libimgui.use_wchar32                      ?= false
+[bool] config.libimgui.use_32bit_indices                ?= false
+[bool] config.libimgui.debug_highlight_all_id_conflicts ?= false
+```
+
+`config.libimgui.freetype` compiles the FreeType font loader
+(`misc/freetype/imgui_freetype.cpp`), defines `IMGUI_ENABLE_FREETYPE` for this
+library and its consumers, and installs
+`<imgui/misc/freetype/imgui_freetype.h>`. When enabled, this package depends on
+`libfreetype ^2.11.1`.
+
+The remaining variables enable the corresponding `imconfig.h` option by
+defining its macro for this library and its consumers:
 
 - `config.libimgui.disable`: `IMGUI_DISABLE`
 - `config.libimgui.disable_demo_windows`: `IMGUI_DISABLE_DEMO_WINDOWS`

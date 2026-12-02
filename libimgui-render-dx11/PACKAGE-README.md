@@ -1,12 +1,10 @@
 # libimgui-render-dx11 - Dear ImGui renderer backend for Direct3D 11
 
-This is a `build2` package for the [Dear ImGui](https://github.com/ocornut/imgui)
-Direct3D 11 renderer backend, built from its `docking` branch. It renders
-`libimgui` draw data using Direct3D 11 from the Windows SDK
-(`d3d11`, `d3dcompiler`, and `dxgi`).
-A platform backend (for example `libimgui-platform-win32`) is also needed.
-The public header is `<imgui/backends/imgui_impl_dx11.h>`.
-`#include <backends/imgui_impl_dx11.h>` and `#include "imgui_impl_dx11.h"` also work.
+This is a `build2` package for the
+[`Dear ImGui`](https://github.com/ocornut/imgui) Direct3D 11 renderer backend,
+built from its `docking` branch. It renders `libimgui` draw data using Direct3D
+11 from the Windows SDK (`d3d11`, `d3dcompiler`, and `dxgi`). A platform
+backend (for example `libimgui-platform-win32`) is also needed.
 
 This package is Windows-only.
 
@@ -34,6 +32,10 @@ This package provides the following importable targets:
 ```
 lib{imgui-render-dx11}
 ```
+
+The public header is `<imgui/backends/imgui_impl_dx11.h>`.
+`#include <backends/imgui_impl_dx11.h>` and `#include "imgui_impl_dx11.h"` also
+work.
 
 
 ## Configuration variables
