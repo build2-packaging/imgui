@@ -1,8 +1,9 @@
 # imgui - Immediate mode graphical user interface for C++
 
 This is a `build2` package repository for [Dear ImGui](https://github.com/ocornut/imgui),
-built from its `docking` branch. It contains the core library plus one
-package per platform (input/window) and renderer backend:
+built from either its `master` or its `docking` branch (see
+`config.libimgui.docking`). It contains the core library plus one package per
+platform (input/window) and renderer backend:
 
 - [`libimgui`](libimgui/PACKAGE-README.md): the core library
 - [`libimgui-platform-glfw`](libimgui-platform-glfw/PACKAGE-README.md): GLFW platform backend

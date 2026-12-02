@@ -30,3 +30,5 @@ build-exclude: macos_13-** ; Requires the macOS 26 SDK.
 build-exclude: macos_14-** ; Requires the macOS 26 SDK.
 build-include: macos**
 build-exclude: ** ; Only supported on macOS.
+
+docking-build-config: { config.libimgui.docking=true }+ ?libimgui

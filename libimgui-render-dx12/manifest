@@ -27,3 +27,5 @@ requires: c++11
 build-exclude: **mingw** ; MinGW COM ABI issue.
 build-include: windows**
 build-exclude: ** ; Only supported on Windows.
+
+docking-build-config: { config.libimgui.docking=true }+ ?libimgui

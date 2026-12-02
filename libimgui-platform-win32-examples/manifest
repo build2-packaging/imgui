@@ -36,3 +36,5 @@ build-exclude: **mingw** ; Upstream DirectX 12 example is MSVC-only.
 build-exclude: windows**-static** ; Requires shared (libvulkan-loader).
 build-include: windows**
 build-exclude: ** ; Only supported on Windows.
+
+docking-build-config: { config.libimgui.docking=true }+ ?libimgui

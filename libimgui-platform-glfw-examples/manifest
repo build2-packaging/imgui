@@ -35,3 +35,5 @@ build-exclude: freebsd** ; Requires X11 dev headers.
 build-exclude: **fedora** ; Requires X11 dev headers.
 build-exclude: macos*-gcc** ; Requires Clang (libmoltenvk/libmetal-cpp).
 build-exclude: windows**-static** ; Requires shared (libvulkan-loader).
+
+docking-build-config: { config.libimgui.docking=true }+ ?libimgui

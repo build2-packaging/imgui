@@ -21,3 +21,5 @@ depends: * bpkg >= 0.18.0
 depends: libimgui == $
 
 requires: c++11
+
+docking-build-config: { config.libimgui.docking=true }+ ?libimgui
