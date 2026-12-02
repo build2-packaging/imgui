@@ -2,7 +2,18 @@ libs =
 import libs += libimgui-platform-osx%lib{imgui-platform-osx} \
                libimgui-render-metal4%lib{imgui-render-metal4}
 
-exe{example-osx-metal4}: {hxx mm}{**} $libs
+# Upstream's master and docking branches each have their own version of the
+# example. Both are declared (so both are distributed), only the one from the
+# same branch as libimgui (see config.libimgui.docking) is built. libimgui
+# records its branch in its metadata, also when it is installed.
+#
+import! [metadata, rule_hint=cxx.link] imgui = libimgui%lib{imgui}
+
+docking = [bool] $($imgui: libimgui.docking)
+
+exe{example-osx-metal4}: master/mm{main}:  include = (!$docking)
+exe{example-osx-metal4}: docking/mm{main}: include = $docking
+exe{example-osx-metal4}: $libs
 
 cxx.poptions =+ "-I$out_root" "-I$src_root"
 

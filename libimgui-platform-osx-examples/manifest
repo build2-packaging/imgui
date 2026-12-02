@@ -7,7 +7,7 @@ language: objective-c++=impl
 project: imgui
 topics: macos
 keywords: cocoa windowing
-summary: Dear ImGui platform backend for native macOS, docking branch (examples)
+summary: Dear ImGui platform backend for native macOS (examples)
 license: MIT
 description-file: README.md
 package-description-file: PACKAGE-README.md
@@ -20,6 +20,7 @@ package-url: https://github.com/build2-packaging/imgui
 package-email: packaging@build2.org ; Mailing list.
 depends: * build2 >= 0.18.0
 depends: * bpkg >= 0.18.0
+depends: libimgui == $
 depends: libimgui-render-metal3 == $
 depends: libimgui-render-metal4 == $ ? ($config.libimgui_platform_osx_examples.metal4)
 
