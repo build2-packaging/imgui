@@ -1,0 +1,42 @@
+# Build from the same upstream branch as libimgui (see
+# config.libimgui.docking), which it records in its metadata, also when it
+# is installed (then in its pkg-config file). A libimgui without the
+# metadata (installed by another build system) is taken to be from the
+# branch that config.libimgui_render_dx12.docking selects. So import it
+# without the metadata attribute (which requires it).
+#
+import! [rule_hint=cxx.link] imgui = libimgui%lib{imgui}
+
+docking = [bool] $($imgui: libimgui.docking)
+docking = ($null($docking) ? $config.libimgui_render_dx12.docking : $docking)
+
+# Upstream's master and docking branches, side by side. Both are declared (so
+# both are distributed), only the selected one is installed (and built, see
+# ../src/buildfile).
+#
+master_hdrs  = master/hxx{**}
+docking_hdrs = docking/hxx{**}
+
+./: $master_hdrs:  include = (!$docking)
+./: $docking_hdrs: include = $docking
+
+# Install recreating subdirectories (below the branch directory, so both
+# install the same way).
+#
+master/
+{
+  hxx{*}:
+  {
+    install         = include/
+    install.subdirs = true
+  }
+}
+
+docking/
+{
+  hxx{*}:
+  {
+    install         = include/
+    install.subdirs = true
+  }
+}

@@ -1,0 +1,20 @@
+--- imgui_impl_metal.mm.orig	2026-12-01 16:18:17 +0100
++++ imgui_impl_metal.mm	2026-12-01 23:53:36 +0100
+@@ -142,7 +142,7 @@
+ {
+     ImGui_ImplMetal_Data* bd = ImGui_ImplMetal_GetBackendData();
+     IM_ASSERT(bd != nil && "Context or backend not initialized! Did you call ImGui_ImplMetal_Init()?");
+-#ifdef IMGUI_IMPL_METAL_CPP
++#if !__has_feature(objc_arc)
+     bd->SharedMetalContext.framebufferDescriptor = [[[FramebufferDescriptor alloc] initWithRenderPassDescriptor:renderPassDescriptor]autorelease];
+ #else
+     bd->SharedMetalContext.framebufferDescriptor = [[FramebufferDescriptor alloc] initWithRenderPassDescriptor:renderPassDescriptor];
+@@ -401,7 +401,7 @@
+     samplerDescriptor.magFilter = MTLSamplerMinMagFilterNearest;
+     samplerDescriptor.mipFilter = MTLSamplerMipFilterNearest;
+     bd->SharedMetalContext.samplerStateNearest = [device newSamplerStateWithDescriptor:samplerDescriptor];
+-#ifdef IMGUI_IMPL_METAL_CPP
++#if !__has_feature(objc_arc)
+     [samplerDescriptor release];
+     [depthStencilDescriptor release];
+ #endif

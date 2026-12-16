@@ -1,0 +1,48 @@
+libs =
+import libs += libimgui-platform-glfw%lib{imgui-platform-glfw} \
+               libimgui-render-vulkan%lib{imgui-render-vulkan}
+
+# On macOS the Vulkan loader has no ICD to enumerate unless MoltenVK is
+# wired up. Use MoltenVK's direct driver loading mode (its own recommended
+# integration) instead of relying on system-wide ICD search paths or
+# VK_DRIVER_FILES/VK_ICD_FILENAMES.
+#
+mvk_dylib =
+
+if ($cxx.target.class == 'macos')
+{
+  import libs += libmoltenvk%lib{mvk-direct-util}
+  import! [metadata, rule_hint=cxx.link] mvk_dylib = libmoltenvk%libs{MoltenVK}
+}
+
+# Upstream's master and docking branches each have their own version of the
+# example. Both are declared (so both are distributed), only the one from the
+# same branch as libimgui (see config.libimgui.docking) is built. libimgui
+# records its branch in its metadata, also when it is installed, and is taken
+# to be master without it (as in the backends).
+#
+import! [rule_hint=cxx.link] imgui = libimgui%lib{imgui}
+
+docking = [bool] $($imgui: libimgui.docking)
+
+if ($docking == [null])
+  docking = false
+
+exe{example-vulkan}: master/cxx{main}:  include = (!$docking)
+exe{example-vulkan}: docking/cxx{main}: include = $docking
+exe{example-vulkan}: $libs
+
+# CAMetalLayer for the MoltenVK surface in main.cpp, macOS only.
+#
+exe{example-vulkan}: mm{metal_surface}: include = ($cxx.target.class == 'macos')
+
+exe{example-vulkan}: $mvk_dylib: include = adhoc
+
+if ($cxx.target.class == 'macos')
+{
+  cxx.poptions += "-DAPP_USE_MOLTENVK_DIRECT_DRIVER" \
+                  "-DMVK_DYLIB_PATH=\"$posix_string($($mvk_dylib: libmoltenvk.dylib_path))\""
+  cxx.libs += -framework QuartzCore -framework Cocoa
+}
+
+cxx.poptions =+ "-I$out_root" "-I$src_root"
