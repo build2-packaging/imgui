@@ -1,0 +1,116 @@
+--- main.cpp.orig	2026-12-14 17:51:12
++++ main.cpp	2026-12-17 04:08:40
+@@ -13,6 +13,13 @@
+ //   the backend itself (imgui_impl_vulkan.cpp), but should PROBABLY NOT be used by your own engine/app code.
+ // Read comments in imgui_impl_vulkan.h.
+ 
++// Must precede the first Vulkan header inclusion below (imgui_impl_vulkan.h
++// pulls one in), or vulkan.h's include guard makes later inclusions no-ops
++// and vulkan_metal.h (VkMetalSurfaceCreateInfoEXT) never gets processed.
++#ifdef APP_USE_MOLTENVK_DIRECT_DRIVER
++#define VK_USE_PLATFORM_METAL_EXT
++#endif
++
+ #include "imgui.h"
+ #include "imgui_impl_sdl3.h"
+ #include "imgui_impl_vulkan.h"
+@@ -21,6 +28,10 @@
+ #include <SDL3/SDL.h>
+ #include <SDL3/SDL_vulkan.h>
+ 
++#ifdef APP_USE_MOLTENVK_DIRECT_DRIVER
++#include <mvk-direct-util/mvk-direct-util.hpp>
++#endif
++
+ // This example doesn't compile with Emscripten yet! Awaiting SDL3 support.
+ #ifdef __EMSCRIPTEN__
+ #include "../libs/emscripten/emscripten_mainloop_stub.h"
+@@ -39,6 +50,10 @@
+ #endif
+ 
+ // Data
++#ifdef APP_USE_MOLTENVK_DIRECT_DRIVER
++// Must outlive the Vulkan instance: closing this dlcloses the driver.
++static mvk_direct_util::direct_driver g_MvkDriver;
++#endif
+ static VkAllocationCallbacks*   g_Allocator = nullptr;
+ static VkInstance               g_Instance = VK_NULL_HANDLE;
+ static VkPhysicalDevice         g_PhysicalDevice = VK_NULL_HANDLE;
+@@ -115,6 +130,19 @@
+         create_info.enabledLayerCount = 1;
+         create_info.ppEnabledLayerNames = layers;
+         instance_extensions.push_back("VK_EXT_debug_report");
++#endif
++
++        // On macOS there is no Vulkan ICD for the loader to enumerate unless
++        // MoltenVK is loaded directly (see libmoltenvk's own documentation
++        // for why this is its recommended integration mode). The loader
++        // ignores the VkDirectDriverLoadingListLUNARG below unless this
++        // extension is also in the enabled list. The surface extensions come
++        // from SDL_Vulkan_GetInstanceExtensions(), a fixed list on macOS.
++#ifdef APP_USE_MOLTENVK_DIRECT_DRIVER
++        instance_extensions.push_back(VK_LUNARG_DIRECT_DRIVER_LOADING_EXTENSION_NAME);
++        if (!mvk_direct_util::open(g_MvkDriver, MVK_DYLIB_PATH))
++            abort();
++        create_info.pNext = &g_MvkDriver.list;
+ #endif
+ 
+         // Create Vulkan Instance
+@@ -247,6 +275,11 @@
+ 
+     vkDestroyDevice(g_Device, g_Allocator);
+     vkDestroyInstance(g_Instance, g_Allocator);
++
++#ifdef APP_USE_MOLTENVK_DIRECT_DRIVER
++    // Close only after the instance that depends on it is destroyed.
++    mvk_direct_util::close(g_MvkDriver);
++#endif
+ }
+ 
+ static void CleanupVulkanWindow(ImGui_ImplVulkanH_Window* wd)
+@@ -355,7 +388,16 @@
+ 
+     // Create window with Vulkan graphics context
+     float main_scale = SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay());
++#ifdef APP_USE_MOLTENVK_DIRECT_DRIVER
++    // SDL_WINDOW_VULKAN makes SDL load the Vulkan loader and check that it
++    // offers the surface extensions before any instance exists, so it can
++    // never see a driver loaded via VK_LUNARG_direct_driver_loading (only
++    // visible during vkCreateInstance itself) and window creation fails.
++    // Create a Metal window and build the surface from its layer instead.
++    SDL_WindowFlags window_flags = SDL_WINDOW_METAL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN | SDL_WINDOW_HIGH_PIXEL_DENSITY;
++#else
+     SDL_WindowFlags window_flags = SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN | SDL_WINDOW_HIGH_PIXEL_DENSITY;
++#endif
+     SDL_Window* window = SDL_CreateWindow("Dear ImGui SDL3+Vulkan example", (int)(1280 * main_scale), (int)(800 * main_scale), window_flags);
+     if (window == nullptr)
+     {
+@@ -375,7 +417,18 @@
+     // Create Window Surface
+     VkSurfaceKHR surface;
+     VkResult err;
++#ifdef APP_USE_MOLTENVK_DIRECT_DRIVER
++    // See the window creation above for why SDL_Vulkan_CreateSurface() is
++    // not used.
++    SDL_MetalView metal_view = SDL_Metal_CreateView(window);
++    VkMetalSurfaceCreateInfoEXT surface_info = {};
++    surface_info.sType = VK_STRUCTURE_TYPE_METAL_SURFACE_CREATE_INFO_EXT;
++    surface_info.pLayer = (const CAMetalLayer*)SDL_Metal_GetLayer(metal_view);
++    auto vkCreateMetalSurfaceEXT = (PFN_vkCreateMetalSurfaceEXT)vkGetInstanceProcAddr(g_Instance, "vkCreateMetalSurfaceEXT");
++    if (metal_view == nullptr || vkCreateMetalSurfaceEXT(g_Instance, &surface_info, g_Allocator, &surface) != VK_SUCCESS)
++#else
+     if (SDL_Vulkan_CreateSurface(window, g_Instance, g_Allocator, &surface) == 0)
++#endif
+     {
+         printf("Failed to create Vulkan surface.\n");
+         return 1;
+@@ -556,6 +609,9 @@
+     CleanupVulkanWindow(&g_MainWindowData);
+     CleanupVulkan();
+ 
++#ifdef APP_USE_MOLTENVK_DIRECT_DRIVER
++    SDL_Metal_DestroyView(metal_view);
++#endif
+     SDL_DestroyWindow(window);
+     SDL_Quit();
+ 
