@@ -12,3 +12,8 @@ cxx{*}: extension = cpp
 # The test target for cross-testing (running tests under Wine, etc).
 #
 test.target = $cxx.target
+
+# Build upstream's docking branch instead of its master branch if libimgui
+# does not say which one it is from (see include/buildfile).
+#
+config [bool] config.libimgui_render_sdlgpu3.docking ?= false
