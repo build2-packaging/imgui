@@ -48,3 +48,6 @@ location: libimgui-render-sdlrenderer3/
 
 :
 location: libimgui-render-sdlgpu3/
+
+:
+location: libimgui-platform-sdl3-examples/
