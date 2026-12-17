@@ -1,34 +1,29 @@
-#include <sstream>
-#include <stdexcept>
+#include <imgui/backends/imgui_impl_sdlrenderer3.h>
 
-#include <imgui-render-sdlrenderer3.h>
+#include <SDL3/SDL.h>
 
 #undef NDEBUG
 #include <cassert>
 
-int main ()
+// Smoke test: every entry point needs a live SDL_Renderer, which needs a
+// window and so a display that a headless CI environment does not have. So
+// only check that SDL3 comes through the backend's dependencies and reference
+// the rest: the test runs without arguments so the branch is never taken, but
+// the symbols still have to resolve at link time.
+
+int main (int argc, char*[])
 {
-  using namespace std;
-  using namespace imgui_render_sdlrenderer3;
+  assert (SDL_VERSIONNUM_MAJOR (SDL_GetVersion ()) == 3);
 
-  // Basics.
-  //
+  if (argc > 1)
   {
-    ostringstream o;
-    say_hello (o, "World");
-    assert (o.str () == "Hello, World!\n");
-  }
-
-  // Empty name.
-  //
-  try
-  {
-    ostringstream o;
-    say_hello (o, "");
-    assert (false);
-  }
-  catch (const invalid_argument& e)
-  {
-    assert (e.what () == string ("empty name"));
+    ImGui_ImplSDLRenderer3_Init (nullptr);
+    ImGui_ImplSDLRenderer3_NewFrame ();
+    ImGui_ImplSDLRenderer3_RenderDrawData (nullptr, nullptr);
+    ImGui_ImplSDLRenderer3_CreateDeviceObjects ();
+    ImGui_ImplSDLRenderer3_DestroyDeviceObjects ();
+    ImGui_ImplSDLRenderer3_UpdateTexture (nullptr);
+    ImGui_ImplSDLRenderer3_GetRenderState ();
+    ImGui_ImplSDLRenderer3_Shutdown ();
   }
 }
