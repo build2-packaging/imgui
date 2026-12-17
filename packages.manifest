@@ -45,3 +45,6 @@ location: libimgui-platform-sdl3/
 
 :
 location: libimgui-render-sdlrenderer3/
+
+:
+location: libimgui-render-sdlgpu3/

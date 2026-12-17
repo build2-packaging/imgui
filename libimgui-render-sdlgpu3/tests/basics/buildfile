@@ -1,0 +1,3 @@
+import libs = libimgui-render-sdlgpu3%lib{imgui-render-sdlgpu3}
+
+exe{driver}: {hxx cxx}{**} $libs testscript{**}
