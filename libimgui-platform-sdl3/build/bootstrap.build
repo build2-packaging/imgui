@@ -1,0 +1,7 @@
+project = libimgui-platform-sdl3
+
+using version
+using config
+using test
+using install
+using dist

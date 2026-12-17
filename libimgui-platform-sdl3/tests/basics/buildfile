@@ -1,0 +1,3 @@
+import libs = libimgui-platform-sdl3%lib{imgui-platform-sdl3}
+
+exe{driver}: {hxx cxx}{**} $libs testscript{**}

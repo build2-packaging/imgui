@@ -39,3 +39,6 @@ location: libimgui-platform-osx-examples/
 
 :
 location: libimgui-backend-null/
+
+:
+location: libimgui-platform-sdl3/
