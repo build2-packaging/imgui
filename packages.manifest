@@ -42,3 +42,6 @@ location: libimgui-backend-null/
 
 :
 location: libimgui-platform-sdl3/
+
+:
+location: libimgui-render-sdlrenderer3/
