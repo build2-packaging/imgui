@@ -1,0 +1,26 @@
+libs =
+import libs += libimgui-platform-sdl3%lib{imgui-platform-sdl3} \
+               libimgui-render-metal3%lib{imgui-render-metal3}
+
+# Upstream's master and docking branches each have their own version of the
+# example. Both are declared (so both are distributed), only the one from the
+# same branch as libimgui (see config.libimgui.docking) is built. libimgui
+# records its branch in its metadata, also when it is installed, and is taken
+# to be master without it (as in the backends).
+#
+import! [rule_hint=cxx.link] imgui = libimgui%lib{imgui}
+
+docking = [bool] $($imgui: libimgui.docking)
+
+if ($docking == [null])
+  docking = false
+
+exe{example-sdl3-metal3}: master/mm{main}:  include = (!$docking)
+exe{example-sdl3-metal3}: docking/mm{main}: include = $docking
+exe{example-sdl3-metal3}: $libs
+
+cxx.poptions =+ "-I$out_root" "-I$src_root"
+
+# Upstream builds its Metal examples with ARC.
+#
+cxx.coptions += -fobjc-arc

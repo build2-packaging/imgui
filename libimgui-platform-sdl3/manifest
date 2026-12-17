@@ -20,6 +20,7 @@ depends: * build2 >= 0.18.0
 depends: * bpkg >= 0.18.0
 depends: libimgui == $
 depends: libsdl3 ^3.2.0
+examples: libimgui-platform-sdl3-examples == $
 
 requires: c++11
 requires: clang ? ($cxx.target.class == 'macos')

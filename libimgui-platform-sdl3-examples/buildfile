@@ -1,1 +1,17 @@
-./: {*/ -build/} doc{README.md PACKAGE-README.md CHANGELOG.txt} legal{LICENSE.txt} manifest
+./: {*/ -build/ -metal3/ -metal4/ -directx11/} doc{README.md PACKAGE-README.md CHANGELOG.txt} legal{LICENSE.txt} manifest
+
+# The Metal examples render into the CAMetalLayer of an SDL-created Cocoa
+# window, so they only make sense on macOS. The Metal 4 one also requires
+# the macOS 26 SDK and Apple Silicon.
+#
+./: metal3/: include = ($cxx.target.class == 'macos')
+./: metal4/: include = $config.libimgui_platform_sdl3_examples.metal4
+
+# Direct3D 11 is Windows only.
+#
+./: directx11/: include = ($cxx.target.class == 'windows')
+
+# The examples are for trying out the backends from the build directory,
+# not for installing.
+#
+exe{*}: install = false
