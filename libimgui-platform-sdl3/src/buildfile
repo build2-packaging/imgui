@@ -1,6 +1,8 @@
 intf_libs = # Interface dependencies.
 impl_libs = # Implementation dependencies.
-#import xxxx_libs += libhello%lib{hello}
+
+import intf_libs += libimgui%lib{imgui}
+import intf_libs += libsdl3%lib{SDL3}
 
 # Public headers.
 #
@@ -8,37 +10,57 @@ pub = [dir_path] ../include/
 
 include $pub
 
-pub_hdrs = $($pub/ pub_hdrs)
+# Build the branch selected in ../include/buildfile. Both are declared (so
+# both are distributed), only the selected one is built.
+#
+docking = $($pub/ docking)
+branch  = ($docking ? docking : master)
 
-lib{imgui-platform-sdl3}: $pub/{$pub_hdrs}
+master_hdrs  = $($pub/ master_hdrs)
+docking_hdrs = $($pub/ docking_hdrs)
+
+lib{imgui-platform-sdl3}: $pub/{$master_hdrs}:  include = (!$docking)
+lib{imgui-platform-sdl3}: $pub/{$docking_hdrs}: include = $docking
 
 # Private headers and sources as well as dependencies.
 #
-lib{imgui-platform-sdl3}: {hxx cxx}{**} $impl_libs $intf_libs
+lib{imgui-platform-sdl3}: master/{hxx cxx}{**}:  include = (!$docking)
+lib{imgui-platform-sdl3}: docking/{hxx cxx}{**}: include = $docking
+lib{imgui-platform-sdl3}: $impl_libs $intf_libs
 
 # Build options.
 #
-out_pfx_inc = [dir_path] $out_root/include/
-src_pfx_inc = [dir_path] $src_root/include/
-out_pfx_src = [dir_path] $out_root/src/
-src_pfx_src = [dir_path] $src_root/src/
+out_pfx_inc = [dir_path] $out_root/include/$branch/
+src_pfx_inc = [dir_path] $src_root/include/$branch/
+out_pfx_src = [dir_path] $out_root/src/$branch/
+src_pfx_src = [dir_path] $src_root/src/$branch/
+out_pfx_inc_unq = [dir_path] $out_root/include/$branch/imgui/
+src_pfx_inc_unq = [dir_path] $src_root/include/$branch/imgui/
 
 cxx.poptions =+ "-I$out_pfx_src" "-I$src_pfx_src" \
-                "-I$out_pfx_inc" "-I$src_pfx_inc"
+                "-I$out_pfx_inc" "-I$src_pfx_inc" \
+                "-I$out_pfx_inc_unq" "-I$src_pfx_inc_unq" \
+                "-I$out_pfx_inc_unq/backends" "-I$src_pfx_inc_unq/backends"
 
-#obja{*}: cxx.poptions += -DLIBIMGUI_PLATFORM_SDL3_STATIC_BUILD
-#objs{*}: cxx.poptions += -DLIBIMGUI_PLATFORM_SDL3_SHARED_BUILD
+# On Windows the backend's own declarations (imgui_impl_sdl3.h) use
+# IMGUI_IMPL_API, which imgui.h only defaults to IMGUI_API if it is not
+# already defined. Export them by defining it directly. The
+# IMGUI_API=dllimport inherited from libimgui's export options keeps
+# marking libimgui's own symbols.
+#
+if ($cxx.target.class == 'windows')
+  objs{*}: cxx.poptions += '-DIMGUI_IMPL_API=__declspec(dllexport)'
 
 # Export options.
 #
 lib{imgui-platform-sdl3}:
 {
-  cxx.export.poptions = "-I$out_pfx_inc" "-I$src_pfx_inc"
+  cxx.export.poptions = "-I$out_pfx_inc" "-I$src_pfx_inc" \
+                        "-I$out_pfx_inc_unq" "-I$src_pfx_inc_unq" \
+                        "-I$out_pfx_inc_unq/backends" "-I$src_pfx_inc_unq/backends"
   cxx.export.libs = $intf_libs
+  cxx.pkgconfig.include = include/ include/imgui/ include/imgui/backends/
 }
-
-#liba{imgui-platform-sdl3}: cxx.export.poptions += -DLIBIMGUI_PLATFORM_SDL3_STATIC
-#libs{imgui-platform-sdl3}: cxx.export.poptions += -DLIBIMGUI_PLATFORM_SDL3_SHARED
 
 # For pre-releases use the complete version to make sure they cannot
 # be used in place of another pre-release or the final version. See
