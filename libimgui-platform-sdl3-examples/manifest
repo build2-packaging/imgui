@@ -1,17 +1,42 @@
 : 1
 name: libimgui-platform-sdl3-examples
-version: 0.1.0-a.0.z
+version: 1.93.0-a.0.z
 type: exe
 language: c++
+language: objective-c++=impl
 project: imgui
-summary: libimgui-platform-sdl3-examples C++ executable
-license: MIT ; MIT License.
+topics: sdl, sdl3
+keywords: input windowing
+summary: Dear ImGui platform backend for SDL3 (examples)
+license: MIT
 description-file: README.md
 package-description-file: PACKAGE-README.md
 changes-file: CHANGELOG.txt
-url: https://example.org/upstream
-email: upstream@example.org
+url: https://github.com/ocornut/imgui
+doc-url: https://github.com/ocornut/imgui/wiki
+src-url: https://github.com/ocornut/imgui
+email: contact@dearimgui.com
 package-url: https://github.com/build2-packaging/imgui
 package-email: packaging@build2.org ; Mailing list.
 depends: * build2 >= 0.18.0
 depends: * bpkg >= 0.18.0
+depends: libimgui == $
+depends: libimgui-platform-sdl3 == $
+depends: libimgui-render-opengl3 == $
+depends: libimgui-render-vulkan == $
+depends: libimgui-render-sdlrenderer3 == $
+depends: libimgui-render-sdlgpu3 == $
+depends: libimgui-render-metal3 == $ ? ($cxx.target.class == 'macos')
+depends: libimgui-render-metal4 == $ ? ($config.libimgui_platform_sdl3_examples.metal4)
+depends: libimgui-render-dx11 == $ ? ($cxx.target.class == 'windows')
+depends: libmoltenvk ^1.4.2 ? ($cxx.target.class == 'macos')
+
+requires: c++17
+requires: clang ? ($cxx.target.class == 'macos')
+
+build-exclude: macos*-gcc** ; Requires Clang (libsdl3/libmoltenvk/libmetal-cpp).
+build-exclude: freebsd** ; Not supported by libsdl3.
+build-exclude: **emscripten** ; Not supported by libsdl3.
+build-exclude: windows**-static** ; Requires shared (libvulkan-loader).
+
+docking-build-config: { config.libimgui.docking=true }+ ?libimgui
