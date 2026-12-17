@@ -1,16 +1,31 @@
 : 1
 name: libimgui-render-sdlgpu3
-version: 0.1.0-a.0.z
+version: 1.93.0-a.0.z
 language: c++
 project: imgui
-summary: imgui-render-sdlgpu3 C++ library
-license: MIT ; MIT License.
+topics: sdl, sdl3, rendering
+keywords: rendering graphics
+summary: Dear ImGui renderer backend for the SDL3 GPU API
+license: MIT
 description-file: README.md
 package-description-file: PACKAGE-README.md
 changes-file: CHANGELOG.txt
-url: https://example.org/upstream
-email: upstream@example.org
+url: https://github.com/ocornut/imgui
+doc-url: https://github.com/ocornut/imgui/wiki
+src-url: https://github.com/ocornut/imgui
+email: contact@dearimgui.com
 package-url: https://github.com/build2-packaging/imgui
 package-email: packaging@build2.org ; Mailing list.
 depends: * build2 >= 0.18.0
 depends: * bpkg >= 0.18.0
+depends: libimgui == $
+depends: libsdl3 ^3.2.0
+
+requires: c++11
+requires: clang ? ($cxx.target.class == 'macos')
+
+build-exclude: macos*-gcc** ; Requires Clang on macOS (libsdl3).
+build-exclude: freebsd** ; Not supported by libsdl3.
+build-exclude: **emscripten** ; Not supported by libsdl3.
+
+docking-build-config: { config.libimgui.docking=true }+ ?libimgui
