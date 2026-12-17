@@ -1,7 +1,11 @@
-# libimgui-render-sdlrenderer3 - A C++ library
+# libimgui-render-sdlrenderer3 - Dear ImGui renderer backend for SDL_Renderer (SDL3)
 
-This is a `build2` package for the [`<UPSTREAM-NAME>`](https://<UPSTREAM-URL>)
-C++ library. It provides <SUMMARY-OF-FUNCTIONALITY>.
+This is a `build2` package for the
+[`Dear ImGui`](https://github.com/ocornut/imgui) SDL_Renderer renderer backend,
+built from the same upstream branch as `libimgui` (see
+`config.libimgui.docking`). It renders `libimgui` draw data using SDL3's 2D
+rendering API (`SDL_Renderer`), from `libsdl3`. A platform backend (normally
+`libimgui-platform-sdl3`) is also needed.
 
 
 ## Usage
@@ -10,13 +14,13 @@ To start using `libimgui-render-sdlrenderer3` in your project, add the following
 value to your `manifest`, adjusting the version constraint as appropriate:
 
 ```
-depends: libimgui-render-sdlrenderer3 ^<VERSION>
+depends: libimgui-render-sdlrenderer3 ^1.93.0
 ```
 
 Then import the library in your `buildfile`:
 
 ```
-import libs = libimgui-render-sdlrenderer3%lib{<TARGET>}
+import libs = libimgui-render-sdlrenderer3%lib{imgui-render-sdlrenderer3}
 ```
 
 
@@ -25,10 +29,12 @@ import libs = libimgui-render-sdlrenderer3%lib{<TARGET>}
 This package provides the following importable targets:
 
 ```
-lib{<TARGET>}
+lib{imgui-render-sdlrenderer3}
 ```
 
-<DESCRIPTION-OF-IMPORTABLE-TARGETS>
+The public header is `<imgui/backends/imgui_impl_sdlrenderer3.h>`.
+`#include <backends/imgui_impl_sdlrenderer3.h>` and
+`#include "imgui_impl_sdlrenderer3.h"` also work.
 
 
 ## Configuration variables
@@ -36,7 +42,11 @@ lib{<TARGET>}
 This package provides the following configuration variables:
 
 ```
-[bool] config.libimgui_render_sdlrenderer3.<VARIABLE> ?= false
+[bool] config.libimgui_render_sdlrenderer3.docking ?= false
 ```
 
-<DESCRIPTION-OF-CONFIG-VARIABLES>
+`config.libimgui_render_sdlrenderer3.docking` selects the upstream branch
+(`docking` instead of `master`) if `libimgui` does not record it in its
+`build2` metadata, that is, if it was installed by another build system (for
+example, used as a system package). Otherwise it is ignored and the branch is
+always the same as `libimgui`'s.
